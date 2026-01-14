@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: tbrd_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: tbrd_user
+      POSTGRES_PASSWORD: tbrd_password
+      POSTGRES_DB: tbrd_db
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
